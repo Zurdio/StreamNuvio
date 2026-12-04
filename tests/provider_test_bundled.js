@@ -17,7 +17,7 @@ function classifyLanguage(value) {
   if(multi) labels.push('Multi Audio');
   if(english) labels.push('English');
   if(japanese) labels.push('Japanese');
-  if(!labels.length) labels.push('Idioma desconocido');
+  if(/\b(portuguese|portugues|pt[-_](br|pt)|pt)\b/.test(t)) labels.push('Portuguese'); if(/\b(french|frances|fr[-_]fr|fr)\b/.test(t)) labels.push('French'); if(/\b(italian|italiano|it[-_]it|it)\b/.test(t)) labels.push('Italian'); if(/\b(german|aleman|de[-_]de)\b/.test(t)) labels.push('German'); if(/\b(korean|coreano|ko[-_]kr|ko)\b/.test(t)) labels.push('Korean'); if(/\b(chinese|chino|mandarin|cantonese|zh[-_](cn|tw|hk)|zh)\b/.test(t)) labels.push('Chinese'); if(/\b(russian|ruso|ru[-_]ru|ru)\b/.test(t)) labels.push('Russian'); if(/\b(hindi|arabic|arabe|thai|tailandes|turkish|turco|polish|polaco|dutch|neerlandes)\b/.test(t)) labels.push('Otro idioma identificado'); if(/\ben[-_](us|gb|au|ca)\b/.test(t)&&!labels.includes('English')) labels.push('English'); if(!labels.length) labels.push('Idioma desconocido');
   return {labels,latinoDeclarado:latino,ambiguo:latino&&subtitled,audioVerificado:false};
 }
 
@@ -43,10 +43,6 @@ function evaluateLanguage(language,isAnime=false){
   }
   return {...r,decision,reason};
 }
-
-
-
-
 
 async function getStreams(isAnime=false){
     const sources=[
