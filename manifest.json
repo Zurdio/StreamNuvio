@@ -1,12 +1,12 @@
 {
     "name":  "StreamNuvio",
-    "version":  "0.1.6",
+    "version":  "0.1.7",
     "scrapers":  [
                      {
                          "id":  "streamnuvio-test",
                          "name":  "StreamNuvio Test",
-                         "description":  "Proveedor de diagnostico con resultados simulados",
-                         "version":  "0.1.6",
+                         "description":  "Prueba de reproduccion MP4 con Big Buck Bunny",
+                         "version":  "0.1.7",
                          "author":  "StreamNuvio",
                          "supportedTypes":  [
                                                 "movie",
