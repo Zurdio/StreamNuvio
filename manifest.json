@@ -1,12 +1,12 @@
 {
     "name":  "StreamNuvio",
-    "version":  "0.1.2",
+    "version":  "0.1.3",
     "scrapers":  [
                      {
                          "id":  "streamnuvio-test",
                          "name":  "StreamNuvio Test",
                          "description":  "Proveedor de diagnostico con resultados simulados",
-                         "version":  "0.1.2",
+                         "version":  "0.1.3",
                          "author":  "StreamNuvio",
                          "supportedTypes":  [
                                                 "movie",
