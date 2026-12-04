@@ -1,1 +1,18 @@
-async function getStreams(){try{const base="http://192.168.8.100:8767";const r=await fetch(base+"/info/movie/36658");const e=await fetch(base+"/external_ids/movie/36658");if(!r.ok||!e.ok)throw Error("HTTP "+r.status+"/"+e.status);const d=await r.json();const i=await e.json();return [{url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",title:"TMDB OK | "+d.titles[0]+" | "+d.year+" | "+i.imdb_id,server:"Diagnostico TMDB",quality:"HD"}];}catch(e){return [{url:"https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",title:"TMDB ERROR | "+e.message,server:"Diagnostico TMDB"}];}} module.exports={getStreams};
+async function getStreams(){
+const demo="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+let messages=[];
+try{
+const r=await fetch("https://www.cinecalidad.vg/pelicula/x-men-2/");
+messages.push("CATALOGO HTTP: "+r.status);
+if(r.ok){
+const html=await r.text();
+const title=html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+const year=html.match(/\((\d{4})\)/);
+messages.push("HTML: "+html.length+" caracteres");
+messages.push("TITULO: "+(title?title[1]:"No detectado"));
+messages.push("YEAR: "+(year?year[1]:"No detectado"));
+}
+}catch(e){messages.push("ERROR: "+e.message);}
+return messages.map((title,i)=>({url:demo+"?diagnostic="+i,title,server:"Diagnostico Catalogo"}));
+}
+module.exports={getStreams};
