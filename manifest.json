@@ -1,12 +1,12 @@
 {
     "name":  "StreamNuvio",
-    "version":  "0.1.7",
+    "version":  "0.1.8",
     "scrapers":  [
                      {
                          "id":  "streamnuvio-test",
                          "name":  "StreamNuvio Test",
-                         "description":  "Prueba de reproduccion MP4 con Big Buck Bunny",
-                         "version":  "0.1.7",
+                         "description":  "Diagnostico de reproduccion MP4 HLS DASH",
+                         "version":  "0.1.8",
                          "author":  "StreamNuvio",
                          "supportedTypes":  [
                                                 "movie",
@@ -18,7 +18,9 @@
                                                  "es"
                                              ],
                          "formats":  [
-                                         "mp4"
+                                         "mp4",
+                                         "m3u8",
+                                         "mpd"
                                      ]
                      }
                  ]
