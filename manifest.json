@@ -1,0 +1,25 @@
+{
+    "name":  "StreamNuvio",
+    "version":  "0.1.0",
+    "scrapers":  [
+                     {
+                         "id":  "streamnuvio-test",
+                         "name":  "StreamNuvio Test",
+                         "description":  "Proveedor de diagnostico con resultados simulados",
+                         "version":  "0.1.0",
+                         "author":  "StreamNuvio",
+                         "supportedTypes":  [
+                                                "movie",
+                                                "tv"
+                                            ],
+                         "filename":  "providers/streamnuvio_test.js",
+                         "enabled":  false,
+                         "contentLanguage":  [
+                                                 "es"
+                                             ],
+                         "formats":  [
+                                         "mp4"
+                                     ]
+                     }
+                 ]
+}

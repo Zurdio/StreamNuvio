@@ -1,0 +1,14 @@
+node_modules/
+.venv*/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.pem
+*.key
+cookies*.txt
+backups/
+original/
+workspace/
+*.zip
