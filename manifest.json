@@ -1,6 +1,6 @@
 {
     "name":  "StreamNuvio",
-    "version":  "0.2.0-beta.10",
+    "version":  "0.2.0-beta.11",
     "scrapers":  [
                      {
                          "id":  "streamnuvio-test",
@@ -26,7 +26,7 @@
                      {
                          "id":  "seriesmetro",
                          "name":  "SeriesMetro",
-                         "description":  "PelÃƒÂ­culas y series en Latino desde SeriesMetro. Resuelve vÃƒÂ­a Fastream.",
+                         "description":  "PelÃƒÆ’Ã‚Â­culas y series en Latino desde SeriesMetro. Resuelve vÃƒÆ’Ã‚Â­a Fastream.",
                          "version":  "1.0.7",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -48,7 +48,7 @@
                      {
                          "id":  "hackstore",
                          "name":  "HackStore",
-                         "description":  "API Nativa de PelÃƒÂ­culas en HD",
+                         "description":  "API Nativa de PelÃƒÆ’Ã‚Â­culas en HD",
                          "version":  "12.9.4",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -71,7 +71,7 @@
                      {
                          "id":  "cinecalidad",
                          "name":  "CineCalidad",
-                         "description":  "Extrae streams desde cinecalidad.am (solo pelÃƒÂ­culas). Soporta servidores como VOE, StreamWish, VidHide, Filemoon, etc.",
+                         "description":  "Extrae streams desde cinecalidad.am (solo pelÃƒÆ’Ã‚Â­culas). Soporta servidores como VOE, StreamWish, VidHide, Filemoon, etc.",
                          "version":  "1.0.0",
                          "author":  "Desconocido",
                          "supportedTypes":  [
@@ -91,7 +91,7 @@
                      {
                          "id":  "lamovie",
                          "name":  "LA.Movie",
-                         "description":  "Streams en InglÃƒÂ©s/Latino/EspaÃƒÂ±ol de LaMovie. Vimeos, GoodStream, StreamWish, VOE y Filemoon.",
+                         "description":  "Streams en InglÃƒÆ’Ã‚Â©s/Latino/EspaÃƒÆ’Ã‚Â±ol de LaMovie. Vimeos, GoodStream, StreamWish, VOE y Filemoon.",
                          "version":  "1.0.2",
                          "author":  "EzequielS03",
                          "supportedTypes":  [
@@ -130,7 +130,7 @@
                      {
                          "id":  "henaojara",
                          "name":  "Henaojara",
-                         "description":  "Gran catÃƒÂ¡logo de anime en audio latino y castellano desde henaojara.net.",
+                         "description":  "Gran catÃƒÆ’Ã‚Â¡logo de anime en audio latino y castellano desde henaojara.net.",
                          "version":  "1.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -147,7 +147,7 @@
                      {
                          "id":  "cinehdplus",
                          "name":  "CineHDPlus",
-                         "description":  "Streams desde cinehdplus.zone con resoluciones HD. Soporta pelÃƒÂ­culas y series.",
+                         "description":  "Streams desde cinehdplus.zone con resoluciones HD. Soporta pelÃƒÆ’Ã‚Â­culas y series.",
                          "version":  "1.0.0",
                          "author":  "Desconocido",
                          "supportedTypes":  [
@@ -168,7 +168,7 @@
                      {
                          "id":  "pelisplus",
                          "name":  "PelisPlusHD",
-                         "description":  "PelÃ­culas y series en espaÃ±ol latino desde pelisplushd.la",
+                         "description":  "PelÃƒÂ­culas y series en espaÃƒÂ±ol latino desde pelisplushd.la",
                          "version":  "13.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -191,7 +191,7 @@
                      {
                          "id":  "doramasflix",
                          "name":  "DoramasFlix",
-                         "description":  "Doramas y series asiÃ¡ticas en Latino y Subtitulado.",
+                         "description":  "Doramas y series asiÃƒÂ¡ticas en Latino y Subtitulado.",
                          "version":  "1.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -206,7 +206,7 @@
                      {
                          "id":  "megadedeoficial",
                          "name":  "MegaDedeOficial",
-                         "description":  "PelÃ­culas y series con player PoW/AES",
+                         "description":  "PelÃƒÂ­culas y series con player PoW/AES",
                          "version":  "2.0.0",
                          "author":  "custom-latino",
                          "supportedTypes":  [
@@ -223,7 +223,7 @@
                      {
                          "id":  "retrotve",
                          "name":  "RetroTve",
-                         "description":  "PelÃ­culas y series retro vÃ­a treembed",
+                         "description":  "PelÃƒÂ­culas y series retro vÃƒÂ­a treembed",
                          "version":  "1.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -244,7 +244,7 @@
                      {
                          "id":  "homecine",
                          "name":  "HomeCine",
-                         "description":  "Series y pelÃ­culas en latino",
+                         "description":  "Series y pelÃƒÂ­culas en latino",
                          "version":  "1.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -265,7 +265,7 @@
                      {
                          "id":  "cuevana",
                          "name":  "Cuevana",
-                         "description":  "PelÃ­culas en latino y castellano (Cuevana3)",
+                         "description":  "PelÃƒÂ­culas en latino y castellano (Cuevana3)",
                          "version":  "1.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
@@ -285,7 +285,7 @@
                      {
                          "id":  "vitaminagg",
                          "name":  "VitaminagG",
-                         "description":  "PelÃ­culas y series con reproductor wstrm (MP4 directo)",
+                         "description":  "PelÃƒÂ­culas y series con reproductor wstrm (MP4 directo)",
                          "version":  "1.0.0",
                          "author":  "latinokodi",
                          "supportedTypes":  [
