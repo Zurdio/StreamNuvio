@@ -1,3 +1,516 @@
+var StreamNuvioDirect=(function(){
+
+    var module={exports:{}};
+
+    var StreamNuvioProviders=(function(){
+var module={exports:{}};
+var StreamNuvioBadges=(function(){
+var modules=Object.create(null);
+function require(name){if(!modules[name])throw new Error("Module not found: "+name);return modules[name];}
+modules['./stream_language_display.js']=(function(){
+var module={exports:{}};var exports=module.exports;
+function identifyLanguage(value) {
+
+    const s = String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"")
+        .toLowerCase();
+
+    const labels = [];
+
+    function add(label) {
+        if (!labels.includes(label)) labels.push(label);
+    }
+
+    const subtitles = /\b(subtitulado|subtitulada|subbed|subtitles|subtitulos)\b/.test(s);
+
+    const audioText = s.replace(
+        /\b(latino|latam|castellano|espanol|spanish|english|ingles|japanese|japones)[\s._-]+(?:subtitulado|subtitulada|subbed|subtitles|subtitulos)\b/g,
+        " "
+    );
+
+    const latino = /\b(latino|latam|lat|es[-_.]?(?:mx|la|419))\b/.test(audioText);
+    const castellano = /\b(castellano|es[-_.]?es)\b/.test(audioText);
+    const brazilian = /\b(portugues brasileno|brazilian|brasileno|pt[-_.]?br)\b/.test(audioText);
+
+    if (latino) add("Latino");
+
+    if (castellano) add("Castellano");
+
+    if (!latino && !castellano &&
+        /\b(espanol|spanish)\b/.test(audioText)) {
+        add("Spanish");
+    }
+
+    if (/\b(ingles|english|en-us|en-gb)\b/.test(audioText))
+        add("Ingles");
+
+    if (/\b(japones|japanese|ja-jp)\b/.test(audioText))
+        add("Japones");
+
+    if (brazilian) {
+        add("Brazilian");
+    } else if (/\b(portugues|portuguese|pt-pt)\b/.test(audioText)) {
+        add("Portugues");
+    }
+
+    if (/\b(frances|french|fr-fr)\b/.test(audioText))
+        add("French");
+
+    if (/\b(italiano|italian|it-it)\b/.test(audioText))
+        add("Italian");
+
+    if (/\b(aleman|german|de-de)\b/.test(audioText))
+        add("German");
+
+    if (/\b(coreano|korean|ko-kr)\b/.test(audioText))
+        add("Korean");
+
+    if (/\b(chino|chinese|zh-cn|zh-tw)\b/.test(audioText))
+        add("Chinese");
+
+    if (/\b(ruso|russian|ru-ru)\b/.test(audioText))
+        add("Russian");
+
+    if (/\bdual\b/.test(audioText))
+        add("Dual Audio");
+
+    if (/\bmulti\b/.test(audioText))
+        add("Multi Audio");
+
+    if (subtitles)
+        add("Subtitulado");
+
+    return labels.length
+        ? labels.join(" + ")
+        : "Idioma desconocido";
+}
+
+module.exports = { identifyLanguage };
+return module.exports;})();
+modules['./stream_language_icons.js']=(function(){
+var module={exports:{}};var exports=module.exports;
+const { identifyLanguage } = require("./stream_language_display.js");
+
+const icons = {
+    "Latino": "\u{1F1F2}\u{1F1FD}",
+    "Castellano": "\u{1F1EA}\u{1F1F8}",
+    "Ingles": "\u{1F1FA}\u{1F1F8}",
+    "Japones": "\u{1F1EF}\u{1F1F5}",
+    "Portugues": "\u{1F1E7}\u{1F1F7}",
+    "Dual Audio": "\u{1F50A}",
+    "Multi Audio": "\u{1F310}",
+    "Subtitulado": "\u{1F4AC}",
+    "Idioma desconocido": "\u2754"
+};
+
+function formatLanguage(value) {
+    return identifyLanguage(value).split(" + ")
+        .map(x => (icons[x] || "\u2754") + " " + x)
+        .join(" + ");
+}
+
+module.exports = { formatLanguage };
+return module.exports;})();
+modules['./stream_media_detector.js']=(function(){
+var module={exports:{}};var exports=module.exports;
+const { identifyLanguage } = require("./stream_language_display.js");
+
+function detectMedia(value) {
+    let raw = String(value || "");
+
+    // Ignore URL query parameters and fragments.
+    raw = raw.split(/[?#]/)[0];
+
+    // Inspect only the path, not the hostname.
+    raw = raw.replace(/^[a-z][a-z0-9+.-]*:\/\/[^/]+/i, "");
+
+    try { raw = decodeURIComponent(raw); } catch(e) {}
+
+    const s = raw.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/_/g, " ");
+
+    function pick(rules) {
+        for (const [pattern, label] of rules) {
+            if (pattern.test(s)) return label;
+        }
+        return null;
+    }
+
+    return {
+        language: identifyLanguage(s),
+
+        resolution: pick([
+            [/\b(2160p|4k|uhd)\b/, "2160p"],
+            [/\b1080p\b/, "1080p"],
+            [/\b720p\b/, "720p"],
+            [/\b480p\b/, "480p"],
+            [/\b360p\b/, "360p"]
+        ]),
+
+        source: pick([
+            [/\bweb[ .-]?dl\b/, "WEB-DL"],
+            [/\bweb[ .-]?rip\b/, "WEBRip"],
+            [/\bblu[ .-]?ray\b/, "BluRay"],
+            [/\bbdrip\b/, "BDRip"],
+            [/\bbrrip\b/, "BRRip"],
+            [/\bhdrip\b/, "HDRip"],
+            [/\bdvdrip\b/, "DVDRip"],
+            [/\bhdcam\b/, "HDCAM"],
+            [/\bcam\b/, "CAM"],
+            [/\bhdts\b/, "HDTS"]
+        ]),
+
+        videoCodec: pick([
+            [/\b(hevc|x265|h[ .-]?265)\b/, "HEVC"],
+            [/\b(x264|h[ .-]?264|avc)\b/, "H.264"],
+            [/\bav1\b/, "AV1"],
+            [/\bvp9\b/, "VP9"]
+        ]),
+
+        audioCodec: pick([
+            [/\b(eac3|e-ac3|ddp)\b/, "EAC3"],
+            [/\b(ac3|ac-3)\b/, "AC3"],
+            [/\bdts[ .-]?hd\b/, "DTS-HD"],
+            [/\bdts\b/, "DTS"],
+            [/\btruehd\b/, "TrueHD"],
+            [/\baac\b/, "AAC"],
+            [/\bopus\b/, "Opus"]
+        ]),
+
+        channels: pick([
+            [/\b7[ .]1\b/, "7.1"],
+            [/\b5[ .]1\b/, "5.1"],
+            [/\b2[ .]0\b/, "2.0"]
+        ]),
+
+        dynamicRange: pick([
+            [/\bdolby[ .-]?vision\b/, "Dolby Vision"],
+            [/\bhdr10\+/, "HDR10+"],
+            [/\bhdr10\b/, "HDR10"],
+            [/\bhdr\b/, "HDR"],
+            [/\bsdr\b/, "SDR"]
+        ]),
+
+        atmos: /\batmos\b/.test(s),
+
+        format: pick([
+            [/\.m3u8$/, "HLS"],
+            [/\.mpd$/, "DASH"],
+            [/\.mp4$/, "MP4"],
+            [/\.mkv$/, "MKV"],
+            [/\.webm$/, "WebM"],
+            [/\.avi$/, "AVI"]
+        ]),
+
+        verified: false,
+        evidence: "filename_or_label"
+    };
+}
+
+module.exports = { detectMedia };
+return module.exports;})();
+modules['./stream_media_metadata.js']=(function(){
+var module={exports:{}};var exports=module.exports;
+const { detectMedia } = require("./stream_media_detector.js");
+const { identifyLanguage } = require("./stream_language_display.js");
+const { formatLanguage } = require("./stream_language_icons.js");
+
+function describeMedia(stream) {
+    const explicit = [stream.language, stream.languages, stream.audio]
+        .flat()
+        .filter(x => typeof x === "string" && x.trim());
+
+    const filename = detectMedia(stream.filename || "");
+    const url = detectMedia(stream.url || "");
+
+    const unknown = "Idioma desconocido";
+    const declared = identifyLanguage(explicit.join(" + "));
+
+    let language = unknown;
+    let languageSource = "unknown";
+
+    if (declared !== unknown) {
+        language = declared;
+        languageSource = "declared";
+    } else if (filename.language !== unknown) {
+        language = filename.language;
+        languageSource = "filename";
+    } else if (url.language !== unknown) {
+        language = url.language;
+        languageSource = "url";
+    }
+
+    const quality = stream.quality ||
+        filename.resolution || url.resolution || null;
+
+    const metadata = {
+        language,
+        languageSource,
+        resolution: quality,
+        source: filename.source || url.source,
+        videoCodec: filename.videoCodec || url.videoCodec,
+        audioCodec: filename.audioCodec || url.audioCodec,
+        channels: filename.channels || url.channels,
+        dynamicRange: filename.dynamicRange || url.dynamicRange,
+        atmos: filename.atmos || url.atmos,
+        format: filename.format || url.format,
+        verified: false
+    };
+
+    const display = [
+        formatLanguage(language),
+        metadata.resolution,
+        metadata.source,
+        metadata.videoCodec,
+        metadata.audioCodec,
+        metadata.channels,
+        metadata.dynamicRange,
+        metadata.atmos ? "Atmos" : null,
+        metadata.format
+    ].filter(Boolean).join(" | ");
+
+    return { metadata, display };
+}
+
+module.exports = { describeMedia };
+return module.exports;})();
+modules['./streamnuvio_badge_formatter.js']=(function(){
+var module={exports:{}};var exports=module.exports;
+function formatBadgeTitle(data) {
+
+    const languages = {
+        "latino":"Latino",
+        "latam":"Latino",
+        "es-mx":"Latino",
+        "es-419":"Latino",
+        "castellano":"Castellano",
+        "es-es":"Castellano",
+        "espanol":"Spanish",
+        "spanish":"Spanish",
+        "ingles":"English",
+        "english":"English",
+        "japones":"Japanese",
+        "japanese":"Japanese",
+        "portugues":"Portuguese",
+        "portuguese":"Portuguese",
+        "portugues brasileño":"Brazilian",
+        "portugues brasileno":"Brazilian",
+        "brazilian":"Brazilian",
+        "pt-br":"Brazilian",
+        "frances":"French",
+        "french":"French",
+        "italiano":"Italian",
+        "italian":"Italian",
+        "aleman":"German",
+        "german":"German",
+        "coreano":"Korean",
+        "korean":"Korean",
+        "chino":"Chinese",
+        "chinese":"Chinese",
+        "ruso":"Russian",
+        "russian":"Russian",
+        "dual audio":"Dual Audio",
+        "multi audio":"Multi",
+        "multi":"Multi",
+        "idioma desconocido":"",
+        "unknown":"",
+        "subtitulado":"Subtitulado",
+        "latino subtitulado":"Subtitulado"
+    };
+
+    function normalize(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,"")
+            .trim()
+            .toLowerCase();
+    }
+
+    const audio = String(data.language || "")
+        .split(" + ")
+        .map(x => languages[normalize(x)] || "")
+        .filter(Boolean);
+
+    const tags = [
+        data.resolution,
+        ...audio,
+        data.source,
+        data.videoCodec,
+        data.dynamicRange,
+        data.audioCodec,
+        data.channels,
+        data.atmos === true ? "Atmos" : ""
+    ].filter(Boolean);
+
+    const lines = [
+
+        [...new Set(tags)].join(" "),
+        data.server
+    ].filter(Boolean);
+
+    return lines.join("\n");
+}
+
+module.exports = {formatBadgeTitle};
+return module.exports;})();
+modules['./streamnuvio_badge_adapter.js']=(function(){
+var module={exports:{}};var exports=module.exports;
+const {describeMedia}=require("./stream_media_metadata.js");
+const {formatBadgeTitle}=require("./streamnuvio_badge_formatter.js");
+
+function decorateStream(stream){
+    const result=describeMedia(stream);
+    const metadata=result.metadata;
+
+    return {
+        ...stream,
+        title:formatBadgeTitle({
+            ...metadata,
+            title:stream.title||stream.name||"",
+            server:stream.server||""
+        })
+    };
+}
+
+function decorateStreams(streams){
+    return streams.map(decorateStream);
+}
+
+module.exports={decorateStream,decorateStreams};
+return module.exports;})();
+return modules['./streamnuvio_badge_adapter.js'];
+})();
+if(typeof module!=="undefined" && module.exports){module.exports=StreamNuvioBadges;}
+function decorateProviderResults(streams, engine){
+
+    if (!Array.isArray(streams)) return streams;
+
+    if (!engine || typeof engine.decorateStream !== "function")
+        return streams;
+
+    return streams.map(stream => {
+
+        if (!stream || typeof stream !== "object")
+            return stream;
+
+        try {
+
+            const decorated = engine.decorateStream(stream);
+
+            if (!decorated || typeof decorated.title !== "string")
+                return stream;
+
+            return {
+                ...stream,
+                title: decorated.title
+            };
+
+        } catch(error) {
+
+            return stream;
+
+        }
+
+    });
+}
+
+module.exports={decorateProviderResults};
+function normalizeProviderStream(stream,provider){
+
+    if(!stream || typeof stream!=="object")
+        return stream;
+
+    const result={...stream};
+
+    const title=String(stream.title||"");
+    const parts=title.split("\u00B7").map(x=>x.trim());
+
+    if(provider==="SeriesMetro" || provider==="HackStore"){
+
+        if(parts.length===3){
+
+            if(!result.quality)
+                result.quality=parts[0];
+
+            if(!result.server)
+                result.server=parts[2];
+
+            if(provider==="SeriesMetro" && !result.language)
+                result.language=parts[1];
+
+            if(provider==="HackStore" && !result.language)
+                result.language="Idioma desconocido";
+
+            result.title=stream.name||provider;
+        }
+
+    }else if(provider==="LA.Movie"){
+
+        if(parts.length===2){
+
+            if(!result.quality)
+                result.quality=parts[0];
+
+            if(!result.server)
+                result.server=parts[1];
+
+            result.title=stream.name||provider;
+        }
+
+        if(!result.language)
+            result.language="Idioma desconocido";
+    }
+
+    return result;
+}
+
+module.exports={normalizeProviderStream};
+function processResults(streams,provider){
+
+    if(!Array.isArray(streams))
+        return streams;
+
+    return streams.map(stream=>{
+
+        if(!stream || typeof stream!=="object")
+            return stream;
+
+        try{
+
+            const normalized=normalizeProviderStream(stream,provider); if (/^(unknown|desconocido|n\/a|auto|undefined|null)?$/i.test(String(normalized.quality||"").trim())) { normalized.quality=""; }
+
+            const decorated=decorateProviderResults(
+                [normalized],
+                StreamNuvioBadges
+            )[0];
+
+            if(!decorated || typeof decorated.title!=="string")
+                return stream;
+
+            return {
+                ...stream,
+                title:decorated.title
+            };
+
+        }catch(error){
+
+            return stream;
+
+        }
+
+    });
+}
+
+return {processResults};
+})();
+if(typeof module!=="undefined" && module.exports){module.exports=StreamNuvioProviders;}
+
+    return StreamNuvioProviders;
+
+})();
 /* __FETCH_RETRY__ */
 (function () {
   var g = (typeof globalThis !== 'undefined') ? globalThis
@@ -233,7 +746,7 @@ function J(n, t, e, r) {
         console.log(`[SeriesMetro] Episodio: ${l}`), c = l;
       }
       let i = yield j(c, c), u = ((Date.now() - o) / 1e3).toFixed(2);
-      return console.log(`[SeriesMetro] \u2713 ${i.length} streams en ${u}s`), i;
+      return console.log(`[SeriesMetro] \u2713 ${i.length} streams en ${u}s`), StreamNuvioDirect.processResults(i,"SeriesMetro");
     } catch (a) {
       return console.log(`[SeriesMetro] Error: ${a.message}`), [];
     }
@@ -280,3 +793,4 @@ function J(n, t, e, r) {
   wrapped.__DIRECT_ONLY__ = true;
   module.exports.getStreams = wrapped;
 })();
+
