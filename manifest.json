@@ -1,6 +1,6 @@
 {
     "name":  "StreamNuvio",
-    "version":  "0.1.8",
+    "version":  "0.1.9",
     "scrapers":  [
                      {
                          "id":  "streamnuvio-test",
@@ -22,6 +22,28 @@
                                          "m3u8",
                                          "mpd"
                                      ]
+                     },
+                     {
+                         "id":  "seriesmetro",
+                         "name":  "SeriesMetro",
+                         "description":  "Películas y series en Latino desde SeriesMetro. Resuelve vía Fastream.",
+                         "version":  "1.0.0",
+                         "author":  "latinokodi",
+                         "supportedTypes":  [
+                                                "movie",
+                                                "tv"
+                                            ],
+                         "filename":  "providers/seriesmetro.js",
+                         "enabled":  true,
+                         "contentLanguage":  [
+                                                 "es"
+                                             ],
+                         "formats":  [
+                                         "m3u8",
+                                         "mp4"
+                                     ],
+                         "limited":  false,
+                         "supportsExternalPlayer":  true
                      }
                  ]
 }
