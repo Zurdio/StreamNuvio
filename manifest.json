@@ -1,19 +1,19 @@
 {
     "name":  "StreamNuvio",
-    "version":  "0.1.0",
+    "version":  "0.1.1",
     "scrapers":  [
                      {
                          "id":  "streamnuvio-test",
                          "name":  "StreamNuvio Test",
                          "description":  "Proveedor de diagnostico con resultados simulados",
-                         "version":  "0.1.0",
+                         "version":  "0.1.1",
                          "author":  "StreamNuvio",
                          "supportedTypes":  [
                                                 "movie",
                                                 "tv"
                                             ],
                          "filename":  "providers/streamnuvio_test.js",
-                         "enabled":  false,
+                         "enabled":  true,
                          "contentLanguage":  [
                                                  "es"
                                              ],
