@@ -63,7 +63,7 @@ function parseSearchResponse(html){
 
 async function searchPublicVideos(query){
     const url="https://ok.ru/video/search/"+encodeURIComponent(query).replace(/%20/g,"+");
-    const response=await fetch(url,{signal:AbortSignal.timeout(30000)});
+    const response=await fetch(url,{signal:timeoutSignal(30000)});
 
     if(response.status===429||response.status===403){
         throw new Error("ACCESO LIMITADO HTTP "+response.status+" - RETRY AFTER: "+(response.headers.get("retry-after")||"NO ESPECIFICADO"));
@@ -101,7 +101,7 @@ function parseMeta(html){
 
 async function getVideoMetadata(id){
     if(!/^\d+$/.test(String(id)))throw new Error("ID invalido");
-    const response=await fetch("https://ok.ru/video/"+id,{signal:AbortSignal.timeout(30000)});
+    const response=await fetch("https://ok.ru/video/"+id,{signal:timeoutSignal(30000)});
     if(!response.ok)throw new Error("HTTP "+response.status);
     const html=await response.text();
     const meta=parseMeta(html);
@@ -204,7 +204,7 @@ function classifyOkruLanguage(value){
     if(result.ambiguo)decision="REVISAR AMBIGUO";
     else if(result.latinoDeclarado)decision="PRIORIZAR LATINO DECLARADO";
     else if(result.labels.some(x=>/desconocido|dual|multi|espa[n\u00f1]ol/i.test(x)))decision="REVISAR";
-    else decision="DESCARTAR NO LATINO";
+    else decision="CONSERVAR OTRO IDIOMA";
     return {...result,decision,audioVerificado:false};
 }
 
@@ -412,10 +412,11 @@ function buildOkruStream(source, language) {
 
     if (!format) return null;
 
-    const label = language.latinoDeclarado &&
-        !language.ambiguo
+    const label = language.latinoDeclarado && !language.ambiguo
         ? "Latino declarado"
-        : "Audio sin verificar";
+        : language.labels && language.labels.length
+            ? language.labels.join(" / ") + " - Sin verificar"
+            : "Audio sin verificar";
 
     return {
         name:"OK.ru",
@@ -479,7 +480,7 @@ async function getStreams(id, type, season, episode) {
                 ...item,
                 language:classifyOkruLanguage(item.title)
             }))
-            .filter(item=>item.language.decision!=="DESCARTAR")
+
             .sort((a,b)=>
                 Number(b.language.latinoDeclarado) -
                 Number(a.language.latinoDeclarado)
@@ -511,9 +512,7 @@ async function getStreams(id, type, season, episode) {
                     metadata.title
                 );
 
-                if (language.decision === "DESCARTAR") {
-                    continue;
-                }
+
 
                 const expected = Number(meta.runtime)*60;
 
