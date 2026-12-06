@@ -47,7 +47,7 @@ async function fetchJson(url, headers, timeout) {
   try { return JSON.parse(res.text); } catch (e) { return null; }
 }
 
-async function tmdbInfo(type, id) { if (!["movie","tv"].includes(type) || !/^\d+$/.test(String(id))) return null; try { const data = await fetchJson("http://192.168.8.100:8767/info/"+type+"/"+id, null, 60000); return data && Array.isArray(data.titles) && data.titles.length ? data : null; } catch(e) { return null; } }
+async function tmdbInfo(type, id) { if (!["movie","tv"].includes(type) || !/^\d+$/.test(String(id))) return null; try { const data = await fetchJson("http://10.61.23.135:8767/info/"+type+"/"+id, null, 60000); return data && Array.isArray(data.titles) && data.titles.length ? data : null; } catch(e) { return null; } }
 
 function clean(text) {
   return String(text || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();

@@ -1,307 +1,327 @@
 {
-    "name":  "StreamNuvio",
-    "version":  "0.2.0-beta.12",
-    "scrapers":  [
-                     {
-                         "id":  "streamnuvio-test",
-                         "name":  "StreamNuvio Test",
-                         "description":  "Diagnostico de reproduccion MP4 HLS DASH",
-                         "version":  "0.2.0",
-                         "author":  "StreamNuvio",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/streamnuvio_test.js",
-                         "enabled":  true,
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "mp4",
-                                         "m3u8",
-                                         "mpd"
-                                     ]
-                     },
-                     {
-                         "id":  "seriesmetro",
-                         "name":  "SeriesMetro",
-                         "description":  "PelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas y series en Latino desde SeriesMetro. Resuelve vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­a Fastream.",
-                         "version":  "1.0.7",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/seriesmetro.js",
-                         "enabled":  true,
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ],
-                         "limited":  false,
-                         "supportsExternalPlayer":  true
-                     },
-                     {
-                         "id":  "hackstore",
-                         "name":  "HackStore",
-                         "description":  "API Nativa de PelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas en HD",
-                         "version":  "12.9.4",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/hackstore2.js",
-                         "enabled":  true,
-                         "logo":  "https://hackstore.mx/wp-content/uploads/2025/07/cropped-fire-1-180x180.png",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ],
-                         "limited":  false,
-                         "supportsExternalPlayer":  true
-                     },
-                     {
-                         "id":  "cinecalidad",
-                         "name":  "CineCalidad",
-                         "description":  "Extrae streams desde cinecalidad.am (solo pelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas). Soporta servidores como VOE, StreamWish, VidHide, Filemoon, etc.",
-                         "version":  "1.0.0",
-                         "author":  "Desconocido",
-                         "supportedTypes":  [
-                                                "movie"
-                                            ],
-                         "filename":  "providers/Digitalito/cinecalidad.js",
-                         "enabled":  true,
-                         "formats":  [
-                                         "mp4",
-                                         "m3u8"
-                                     ],
-                         "logo":  "",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ]
-                     },
-                     {
-                         "id":  "lamovie",
-                         "name":  "LA.Movie",
-                         "description":  "Streams en InglÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©s/Latino/EspaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±ol de LaMovie. Vimeos, GoodStream, StreamWish, VOE y Filemoon.",
-                         "version":  "1.0.2",
-                         "author":  "EzequielS03",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Digitalito/lamovie.js",
-                         "enabled":  true,
-                         "formats":  [
-                                         "mp4",
-                                         "m3u8"
-                                     ],
-                         "logo":  "https://i.postimg.cc/SsgH2gcK/lamovie.png",
-                         "contentLanguage":  [
-                                                 "en",
-                                                 "es"
-                                             ]
-                     },
-                     {
-                         "id":  "animeav1",
-                         "name":  "AnimeAV1",
-                         "description":  "Portal de anime especializado con encode moderno y gran velocidad.",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/animeav1.js",
-                         "enabled":  true,
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "logo":  "https://animeav1.com/favicon.ico"
-                     },
-                     {
-                         "id":  "henaojara",
-                         "name":  "Henaojara",
-                         "description":  "Gran catÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡logo de anime en audio latino y castellano desde henaojara.net.",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/henaojara.js",
-                         "enabled":  true,
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "logo":  "https://ww1.henaojara.net/favicon.ico"
-                     },
-                     {
-                         "id":  "cinehdplus",
-                         "name":  "CineHDPlus",
-                         "description":  "Streams desde cinehdplus.zone con resoluciones HD. Soporta pelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas y series.",
-                         "version":  "1.0.0",
-                         "author":  "Desconocido",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Digitalito/cinehdplus.js",
-                         "enabled":  true,
-                         "formats":  [
-                                         "mp4",
-                                         "m3u8"
-                                     ],
-                         "logo":  "",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ]
-                     },
-                     {
-                         "id":  "pelisplus",
-                         "name":  "PelisPlusHD",
-                         "description":  "PelÃƒÆ’Ã‚Â­culas y series en espaÃƒÆ’Ã‚Â±ol latino desde pelisplushd.la",
-                         "version":  "13.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/pelisplus.js",
-                         "enabled":  true,
-                         "logo":  "https://www.pelisplushd.la/images/logo/logo5.png",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ],
-                         "limited":  false,
-                         "supportsExternalPlayer":  true
-                     },
-                     {
-                         "id":  "doramasflix",
-                         "name":  "DoramasFlix",
-                         "description":  "Doramas y series asiÃƒÆ’Ã‚Â¡ticas en Latino y Subtitulado.",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/doramasflix.js",
-                         "enabled":  true,
-                         "contentLanguage":  [
-                                                 "es"
-                                             ]
-                     },
-                     {
-                         "id":  "megadedeoficial",
-                         "name":  "MegaDedeOficial",
-                         "description":  "PelÃƒÆ’Ã‚Â­culas y series con player PoW/AES",
-                         "version":  "2.0.0",
-                         "author":  "custom-latino",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/megadedeoficial.js",
-                         "enabled":  true,
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "logo":  "https://megadede.mobi/favicon.ico"
-                     },
-                     {
-                         "id":  "retrotve",
-                         "name":  "RetroTve",
-                         "description":  "PelÃƒÆ’Ã‚Â­culas y series retro vÃƒÆ’Ã‚Â­a treembed",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/retrotve.js",
-                         "enabled":  true,
-                         "logo":  "https://www.google.com/s2/favicons?domain=retrotve.com\u0026sz=128",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ]
-                     },
-                     {
-                         "id":  "homecine",
-                         "name":  "HomeCine",
-                         "description":  "Series y pelÃƒÆ’Ã‚Â­culas en latino",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/homecine.js",
-                         "enabled":  true,
-                         "logo":  "https://www.google.com/s2/favicons?domain=www3.homecine.to\u0026sz=128",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ]
-                     },
-                     {
-                         "id":  "cuevana",
-                         "name":  "Cuevana",
-                         "description":  "PelÃƒÆ’Ã‚Â­culas en latino y castellano (Cuevana3)",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie"
-                                            ],
-                         "filename":  "providers/Latinokodi/cuevana.js",
-                         "enabled":  true,
-                         "logo":  "https://www.google.com/s2/favicons?domain=wv3.cuevana3.eu\u0026sz=128",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ]
-                     },
-                     {
-                         "id":  "vitaminagg",
-                         "name":  "VitaminagG",
-                         "description":  "PelÃƒÆ’Ã‚Â­culas y series con reproductor wstrm (MP4 directo)",
-                         "version":  "1.0.0",
-                         "author":  "latinokodi",
-                         "supportedTypes":  [
-                                                "movie",
-                                                "tv"
-                                            ],
-                         "filename":  "providers/Latinokodi/vitaminagg.js",
-                         "enabled":  true,
-                         "logo":  "https://www.google.com/s2/favicons?domain=vitaminagg.vip\u0026sz=128",
-                         "contentLanguage":  [
-                                                 "es"
-                                             ],
-                         "formats":  [
-                                         "m3u8",
-                                         "mp4"
-                                     ]
-                     }
-                 ]
+  "name": "StreamNuvio",
+  "version": "0.2.0-beta.13",
+  "scrapers": [
+    {
+      "id": "streamnuvio-test",
+      "name": "StreamNuvio Test",
+      "description": "Diagnostico de reproduccion MP4 HLS DASH",
+      "version": "0.2.0",
+      "author": "StreamNuvio",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/streamnuvio_test.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "mp4",
+        "m3u8",
+        "mpd"
+      ]
+    },
+    {
+      "id": "seriesmetro",
+      "name": "SeriesMetro",
+      "description": "PelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas y series en Latino desde SeriesMetro. Resuelve vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­a Fastream.",
+      "version": "1.0.7",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/seriesmetro.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "hackstore",
+      "name": "HackStore",
+      "description": "API Nativa de PelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas en HD",
+      "version": "12.9.4",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/hackstore2.js",
+      "enabled": true,
+      "logo": "https://hackstore.mx/wp-content/uploads/2025/07/cropped-fire-1-180x180.png",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "cinecalidad",
+      "name": "CineCalidad",
+      "description": "Extrae streams desde cinecalidad.am (solo pelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas). Soporta servidores como VOE, StreamWish, VidHide, Filemoon, etc.",
+      "version": "1.0.0",
+      "author": "Desconocido",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/Digitalito/cinecalidad.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "lamovie",
+      "name": "LA.Movie",
+      "description": "Streams en InglÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â©s/Latino/EspaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â±ol de LaMovie. Vimeos, GoodStream, StreamWish, VOE y Filemoon.",
+      "version": "1.0.2",
+      "author": "EzequielS03",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Digitalito/lamovie.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://i.postimg.cc/SsgH2gcK/lamovie.png",
+      "contentLanguage": [
+        "en",
+        "es"
+      ]
+    },
+    {
+      "id": "animeav1",
+      "name": "AnimeAV1",
+      "description": "Portal de anime especializado con encode moderno y gran velocidad.",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/animeav1.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "logo": "https://animeav1.com/favicon.ico"
+    },
+    {
+      "id": "henaojara",
+      "name": "Henaojara",
+      "description": "Gran catÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡logo de anime en audio latino y castellano desde henaojara.net.",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/henaojara.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "logo": "https://ww1.henaojara.net/favicon.ico"
+    },
+    {
+      "id": "cinehdplus",
+      "name": "CineHDPlus",
+      "description": "Streams desde cinehdplus.zone con resoluciones HD. Soporta pelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas y series.",
+      "version": "1.0.0",
+      "author": "Desconocido",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Digitalito/cinehdplus.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "",
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "pelisplus",
+      "name": "PelisPlusHD",
+      "description": "PelÃƒÆ’Ã‚Â­culas y series en espaÃƒÆ’Ã‚Â±ol latino desde pelisplushd.la",
+      "version": "13.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/pelisplus.js",
+      "enabled": true,
+      "logo": "https://www.pelisplushd.la/images/logo/logo5.png",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "limited": false,
+      "supportsExternalPlayer": true
+    },
+    {
+      "id": "doramasflix",
+      "name": "DoramasFlix",
+      "description": "Doramas y series asiÃƒÆ’Ã‚Â¡ticas en Latino y Subtitulado.",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/doramasflix.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ]
+    },
+    {
+      "id": "megadedeoficial",
+      "name": "MegaDedeOficial",
+      "description": "PelÃƒÆ’Ã‚Â­culas y series con player PoW/AES",
+      "version": "2.0.0",
+      "author": "custom-latino",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/megadedeoficial.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "logo": "https://megadede.mobi/favicon.ico"
+    },
+    {
+      "id": "retrotve",
+      "name": "RetroTve",
+      "description": "PelÃƒÆ’Ã‚Â­culas y series retro vÃƒÆ’Ã‚Â­a treembed",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/retrotve.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=retrotve.com&sz=128",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ]
+    },
+    {
+      "id": "homecine",
+      "name": "HomeCine",
+      "description": "Series y pelÃƒÆ’Ã‚Â­culas en latino",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/homecine.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=www3.homecine.to&sz=128",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ]
+    },
+    {
+      "id": "cuevana",
+      "name": "Cuevana",
+      "description": "PelÃƒÆ’Ã‚Â­culas en latino y castellano (Cuevana3)",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/Latinokodi/cuevana.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=wv3.cuevana3.eu&sz=128",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ]
+    },
+    {
+      "id": "vitaminagg",
+      "name": "VitaminagG",
+      "description": "PelÃƒÆ’Ã‚Â­culas y series con reproductor wstrm (MP4 directo)",
+      "version": "1.0.0",
+      "author": "latinokodi",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "providers/Latinokodi/vitaminagg.js",
+      "enabled": true,
+      "logo": "https://www.google.com/s2/favicons?domain=vitaminagg.vip&sz=128",
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ]
+    },
+    {
+      "id": "okru",
+      "name": "OK.ru",
+      "description": "Buscador de peliculas con prioridad de audio latino declarado",
+      "version": "0.1.0",
+      "author": "StreamNuvio",
+      "supportedTypes": [
+        "movie"
+      ],
+      "filename": "providers/okru.js",
+      "enabled": true,
+      "contentLanguage": [
+        "es"
+      ],
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "supportsExternalPlayer": true
+    }
+  ]
 }
