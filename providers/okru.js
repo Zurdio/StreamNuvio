@@ -320,6 +320,31 @@ function parseHlsQuality(text) {
         verified:true
     };
 }
+
+function parseOkruMediaUrl(value) {
+    if(typeof value !== "string") return null;
+    if(/[\s\\\x00-\x1f\x7f]/.test(value)) return null;
+
+    const match = /^https:\/\/([a-z0-9.-]+)(?::443)?(\/[^?#]*)(?:\?[^#]*)?(?:#.*)?$/i.exec(value);
+
+    if(!match) return null;
+
+    const host = match[1];
+
+    if(!host.includes(".") ||
+       host.split(".").some(x=>!x || x.startsWith("-") || x.endsWith("-"))) {
+        return null;
+    }
+
+    return {
+        protocol:"https:",
+        username:"",
+        password:"",
+        pathname:match[2],
+        href:value
+    };
+}
+
 async function detectOkruQuality(stream){
     const unknown = {
         quality:"Desconocida",
@@ -331,7 +356,8 @@ async function detectOkruQuality(stream){
     if(!stream || !stream.url) return unknown;
 
     try {
-        const url = new URL(stream.url);
+        const url = parseOkruMediaUrl(stream.url);
+        if(!url) return unknown;
 
         if(url.protocol!=="https:" ||
            url.username || url.password ||
@@ -367,7 +393,8 @@ function buildOkruStream(source, language) {
     let url;
 
     try {
-        url = new URL(source.url);
+        url = parseOkruMediaUrl(source.url);
+        if(!url) return null;
     } catch {
         return null;
     }

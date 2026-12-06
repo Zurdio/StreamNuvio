@@ -1,6 +1,6 @@
 {
   "name": "StreamNuvio",
-  "version": "0.2.0-beta.13",
+  "version": "0.2.0-beta.14",
   "scrapers": [
     {
       "id": "streamnuvio-test",
@@ -307,7 +307,7 @@
       "id": "okru",
       "name": "OK.ru",
       "description": "Buscador de peliculas con prioridad de audio latino declarado",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "StreamNuvio",
       "supportedTypes": [
         "movie"
