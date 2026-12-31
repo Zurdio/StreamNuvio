@@ -30,6 +30,11 @@ function evaluateLanguage(language,isAnime=false){
   if(isAnime===true){
     decision='CONSERVAR';
     reason='Excepcion anime';
+  }else if(r.labels.some(x=>['Japanese','Subtitulado'].includes(x))){
+    // Anime: japones/subtitulado es valido aunque el llamador no marque
+    // isAnime (p. ej. henaojara); antes caia en DESCARTAR por no ser latino.
+    decision='CONSERVAR';
+    reason='Anime probable: japones/subtitulado';
   }else if(r.ambiguo){
     reason='Etiqueta ambigua';
   }else if(r.latinoDeclarado){
