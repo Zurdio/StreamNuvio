@@ -1,6 +1,6 @@
 {
   "name": "StreamNuvio",
-  "version": "0.2.0-beta.16",
+  "version": "0.2.0-beta.17",
   "scrapers": [
     {
       "id": "streamnuvio-test",
@@ -27,7 +27,7 @@
       "id": "seriesmetro",
       "name": "SeriesMetro",
       "description": "PelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­culas y series en Latino desde SeriesMetro. Resuelve vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­a Fastream.",
-      "version": "1.0.7",
+      "version": "2.0.0",
       "author": "latinokodi",
       "supportedTypes": [
         "movie",
